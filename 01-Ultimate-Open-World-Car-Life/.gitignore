@@ -1,8 +1,9 @@
 # Godot generated caches
 .godot/
 *.translation
-# Build output
-release/build/
+# Build output (the signed release APK is kept, debug builds and signatures are not)
+release/build/*
+!release/build/NEXTGEN_Ultimate_Open_World_Car_Life.apk
 release/keys/
 *.tmp
 # Local editor / export secrets
