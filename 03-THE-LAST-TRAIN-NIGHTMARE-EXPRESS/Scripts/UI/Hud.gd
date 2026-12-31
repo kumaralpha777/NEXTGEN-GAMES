@@ -42,6 +42,8 @@ var buttons_box: VBoxContainer
 
 var joy_id := -1
 var look_id := -1
+var joy_default_center := Vector2(150.0, 570.0)
+var _ui_touches: Dictionary = {}
 var joy_center := Vector2.ZERO
 var joy_vec := Vector2.ZERO
 var look_last := Vector2.ZERO
@@ -71,13 +73,15 @@ var _use_touch := false
 class JoyView extends Control:
 	var hud = null
 	func _draw() -> void:
-		if hud == null or hud.joy_id == -1:
+		if hud == null:
 			return
-		draw_circle(hud.joy_center, JOY_RADIUS, Color(1, 1, 1, 0.08))
-		draw_arc(hud.joy_center, JOY_RADIUS, 0.0, TAU, 48, Color(0.88, 0.72, 0.4, 0.55), 3.0, true)
-		var kp: Vector2 = hud.joy_center + hud.joy_vec * JOY_RADIUS
-		draw_circle(kp, 34.0, Color(0.88, 0.72, 0.4, 0.5))
-		draw_arc(kp, 34.0, 0.0, TAU, 32, Color(1.0, 0.93, 0.78, 0.85), 2.0, true)
+		var center: Vector2 = hud.joy_default_center if hud.joy_id == -1 else hud.joy_center
+		draw_circle(center, JOY_RADIUS, Color(1, 1, 1, 0.06))
+		draw_arc(center, JOY_RADIUS, 0.0, TAU, 48, Color(0.88, 0.72, 0.4, 0.45), 3.0, true)
+		if hud.joy_id != -1:
+			var kp: Vector2 = hud.joy_center + hud.joy_vec * JOY_RADIUS
+			draw_circle(kp, 34.0, Color(0.88, 0.72, 0.4, 0.5))
+			draw_arc(kp, 34.0, 0.0, TAU, 32, Color(1.0, 0.93, 0.78, 0.85), 2.0, true)
 
 
 func _ready() -> void:
@@ -259,7 +263,16 @@ func _build_hud() -> void:
 	row_top.alignment = BoxContainer.ALIGNMENT_END
 	buttons_box.add_child(row_top)
 	run_btn = UI.small_button("RUN", 20, Vector2(88, 70), false)
-	run_btn.pressed.connect(_on_run)
+	run_btn.button_down.connect(func():
+		if game != null and game.player != null:
+			game.player.sprint_toggle = true
+		run_toggle = true
+		run_btn.modulate = Color(1.2, 1.0, 0.7))
+	run_btn.button_up.connect(func():
+		if game != null and game.player != null:
+			game.player.sprint_toggle = false
+		run_toggle = false
+		run_btn.modulate = Color(1, 1, 1))
 	row_top.add_child(run_btn)
 	light_btn = UI.small_button("LIGHT", 18, Vector2(88, 70), false)
 	light_btn.pressed.connect(func(): if game != null and game.player != null: game.player.toggle_flashlight())
@@ -347,16 +360,23 @@ func _build_cinematic() -> void:
 # ------------------------------------------------------------------- layout
 func apply_layout_settings() -> void:
 	var left_handed: bool = bool(GameData.settings.get("left_handed", false))
-	buttons_box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT if left_handed else Control.PRESET_BOTTOM_RIGHT)
+	var vs: Vector2 = get_viewport().get_visible_rect().size
 	if left_handed:
-		buttons_box.position = Vector2(26, -248)
+		buttons_box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		buttons_box.offset_left = 26
+		buttons_box.offset_top = -236
+		buttons_box.offset_right = 310
+		buttons_box.offset_bottom = -20
+		joy_default_center = Vector2(vs.x - 150, vs.y - 150)
 	else:
-		buttons_box.position = Vector2(-330, -248)
-	# keep objective on the free side on wide screens
-	buttons_box.offset_left = 0
-	buttons_box.offset_top = 0
-	buttons_box.offset_right = 0
-	buttons_box.offset_bottom = 0
+		buttons_box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		buttons_box.offset_left = -310
+		buttons_box.offset_top = -236
+		buttons_box.offset_right = -26
+		buttons_box.offset_bottom = -20
+		joy_default_center = Vector2(150, vs.y - 150)
+	if joy_view != null:
+		joy_view.queue_redraw()
 
 
 func is_left_handed() -> bool:
@@ -556,7 +576,17 @@ func _on_cine_input(event: InputEvent) -> void:
 
 # ------------------------------------------------------------------- input
 func _allowed() -> bool:
-	return game != null and game.state == "PLAYING" and not game.input_blocked() and not panels.is_open() and not _cine_active
+	return game != null and game.state == "PLAYING" and not game.get_tree().paused and not panels.is_open() and not _cine_active
+
+
+func _is_over_ui(pos: Vector2) -> bool:
+	if pause_btn != null and is_instance_valid(pause_btn) and pause_btn.get_global_rect().has_point(pos):
+		return true
+	if buttons_box != null and is_instance_valid(buttons_box) and buttons_box.get_global_rect().has_point(pos):
+		return true
+	if panels != null and is_instance_valid(panels) and panels.is_open():
+		return true
+	return false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -567,6 +597,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_use_touch = true
 		var vs := get_viewport().get_visible_rect().size
 		if t.pressed:
+			if _is_over_ui(t.position):
+				_ui_touches[t.index] = true
+				return
 			var left_zone: bool = (t.position.x < vs.x * 0.46) != is_left_handed()
 			if left_zone and t.position.y > vs.y * 0.22 and joy_id == -1:
 				joy_id = t.index
@@ -578,6 +611,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				look_last = t.position
 			get_viewport().set_input_as_handled()
 		else:
+			_ui_touches.erase(t.index)
 			if t.index == joy_id:
 				joy_id = -1
 				joy_vec = Vector2.ZERO
@@ -586,6 +620,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				look_id = -1
 	elif event is InputEventScreenDrag:
 		var d := event as InputEventScreenDrag
+		if _ui_touches.has(d.index):
+			return
 		if d.index == joy_id:
 			var v := (d.position - joy_center) / JOY_RADIUS
 			if v.length() > 1.0:
@@ -629,6 +665,18 @@ func _on_run() -> void:
 
 # ------------------------------------------------------------------ process
 func _process(delta: float) -> void:
+	# touch movement -> player
+	if game != null and game.player != null:
+		if _allowed():
+			game.player.move_input = get_move_vector()
+		else:
+			game.player.move_input = Vector2.ZERO
+	# interact button availability
+	if interact_btn != null and is_instance_valid(interact_btn):
+		var has_target := game != null and game.target_interactable != null and is_instance_valid(game.target_interactable)
+		var can_interact: bool = has_target or (game != null and game.player != null and game.player.hidden)
+		interact_btn.disabled = not can_interact
+		interact_btn.modulate.a = 1.0 if can_interact else 0.4
 	# subtitles
 	if _subtitle_t > 0.0:
 		_subtitle_t -= delta

@@ -224,6 +224,10 @@ func _create_player() -> void:
 	player.name = "Player"
 	player.game = self
 	add_child(player)
+	if hud != null and is_instance_valid(hud):
+		player.vitals_changed.connect(func():
+			if player != null and is_instance_valid(player):
+				hud.update_vitals(player.health, player.stamina, player.battery, player.flashlight_on, player.hidden))
 	var pos := GameData.get_checkpoint_pos()
 	pos.y = 0.05
 	player.reset_for_chapter(pos, float(GameData.save.get("checkpoint_yaw", 0.0)), float(GameData.save.get("health", 100.0)), float(GameData.save.get("battery", 100.0)))
@@ -312,6 +316,8 @@ func _process(delta: float) -> void:
 		if logic != null:
 			logic.tick(delta)
 		_update_interaction_ray()
+		if hud != null and is_instance_valid(hud):
+			hud.set_prompt(current_prompt)
 
 
 func _physics_process(_delta: float) -> void:
@@ -646,7 +652,7 @@ func _update_interaction_ray() -> void:
 	var from := player.cam.global_position
 	var fwd := -player.cam.global_transform.basis.z
 	var to := from + fwd * 2.7
-	var q := PhysicsRayQueryParameters3D.create(from, to, 2)
+	var q := PhysicsRayQueryParameters3D.create(from, to, 3)
 	q.exclude = [player.get_rid()]
 	var space: PhysicsDirectSpaceState3D = get_viewport().get_world_3d().direct_space_state
 	var hit: Dictionary = space.intersect_ray(q)

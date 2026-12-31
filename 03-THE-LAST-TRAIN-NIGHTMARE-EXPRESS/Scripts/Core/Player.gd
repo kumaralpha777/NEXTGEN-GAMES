@@ -151,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	if hidden:
 		velocity = Vector3.ZERO
 		_update_flashlight(delta)
+		vitals_changed.emit()
 		return
 	var can_control := not input_locked
 	var iv := Vector2.ZERO
@@ -202,6 +203,7 @@ func _physics_process(delta: float) -> void:
 	_footsteps(delta, speed)
 	_update_flashlight(delta)
 	_bob_amt = move_toward(_bob_amt, 1.0 if (_moving and is_on_floor()) else 0.0, delta * 4.0)
+	vitals_changed.emit()
 
 
 func _keyboard_input() -> Vector2:
@@ -259,6 +261,11 @@ func set_flashlight(on: bool, silent: bool = false) -> void:
 	flashlight_on = on
 	flashlight.visible = on
 	glow.visible = on
+	if on and game != null:
+		GameData.set_flag("f1_flash")
+		if game.logic != null:
+			game.logic.refresh_objective()
+		game.save_now()
 	if not silent:
 		AudioManager.sfx("switch_click", -8.0, 1.2 if on else 0.9)
 	flashlight_changed.emit(on)
