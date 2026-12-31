@@ -111,7 +111,9 @@ func apply_settings() -> void:
 	if env != null:
 		env.adjustment_brightness = clampf(float(GameData.settings.get("brightness", 1.0)), 0.5, 1.6)
 		env.fog_density = 0.006 if q >= 2 else (0.012 if q == 1 else 0.018)
-		env.glow_enabled = q >= 2
+		env.glow_enabled = q >= 1
+		env.glow_intensity = 0.8 if q >= 2 else 0.5
+		env.glow_bloom = 0.2 if q >= 2 else 0.1
 	for l in lamps:
 		var light: OmniLight3D = l["light"]
 		light.shadow_enabled = false
@@ -197,7 +199,7 @@ func _build_environment() -> void:
 	env.background_color = Color(0.008, 0.01, 0.018)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.20, 0.21, 0.30)
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.55
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.045, 0.055, 0.085)
 	env.fog_density = 0.012
@@ -207,7 +209,10 @@ func _build_environment() -> void:
 	env.adjustment_brightness = 1.0
 	env.adjustment_contrast = 1.06
 	env.adjustment_saturation = 1.05
-	env.glow_enabled = false
+	env.glow_enabled = true
+	env.glow_intensity = 0.6
+	env.glow_bloom = 0.15
+	env.glow_hdr_threshold = 0.9
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)

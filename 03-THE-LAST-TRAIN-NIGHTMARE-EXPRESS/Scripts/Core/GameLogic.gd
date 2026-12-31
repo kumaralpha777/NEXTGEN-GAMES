@@ -133,7 +133,11 @@ func tick(delta: float) -> void:
 	if game.world != null and is_instance_valid(game.world):
 		var led: MeshInstance3D = game.world.radio_led
 		if led != null:
-			led.light_energy = 6.0 if game.radio_on else 0.4
+			var lm := led.material_override as StandardMaterial3D
+			if lm != null:
+				lm.emission_enabled = true
+				lm.emission = Color(0.25, 1.0, 0.4) if game.radio_on else Color(0.05, 0.05, 0.05)
+				lm.emission_energy_multiplier = 6.0 if game.radio_on else 0.4
 	# enemy detection summary
 	var any_chase := false
 	var any_detect := false

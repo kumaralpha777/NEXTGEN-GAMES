@@ -223,7 +223,6 @@ func _create_player() -> void:
 	player = Player.new()
 	player.name = "Player"
 	player.game = self
-	player.hud = hud
 	add_child(player)
 	var pos := GameData.get_checkpoint_pos()
 	pos.y = 0.05

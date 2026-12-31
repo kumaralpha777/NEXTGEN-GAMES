@@ -333,6 +333,9 @@ func _car4(w) -> void:
 	w.add_box(Vector3(-1.25, 1.07, -56.9), Vector3(0.36, 0.2, 0.24), w.mats["wood"])
 	w.add_box(Vector3(-1.06, 1.07, -56.9), Vector3(0.02, 0.16, 0.2), w.mats["brass_dark"])
 	w.radio_led = w.add_sphere(Vector3(-1.04, 1.12, -56.95), 0.025, w.mats["dark"], null, -1.0, 6)
+	if w.radio_led != null:
+		var _lm := (w.mats["dark"] as StandardMaterial3D).duplicate()
+		w.radio_led.material_override = _lm
 	w.make_interactable("radio", Vector3(-1.2, 1.1, -56.9), Vector3(0.5, 0.4, 0.42),
 		func(): return "Radio (%s)" % ("ON - noisy" if w.game.radio_on else "OFF"),
 		func(_p): w.game.toggle_radio())
