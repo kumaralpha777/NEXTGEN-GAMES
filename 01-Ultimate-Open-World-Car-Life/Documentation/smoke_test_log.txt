@@ -1,0 +1,120 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.
+     at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1463)
+--- WORLD ---
+TEST_PASS | world_built | build_time_ms=445
+TEST_PASS | world_meshes | meshes=20
+TEST_PASS | world_face_winding | bad_tris=0 total_tris=69708
+TEST_PASS | traffic_signal_lamps | count=300
+TEST_PASS | street_lamps | count=466
+TEST_PASS | fuel_stations | count=3
+TEST_PASS | ground_collision_city | hit=(0.0, 0.0, 0.0)
+TEST_PASS | bridge_collision | hit=(515.0, 0.000001, 0.0)
+TEST_PASS | river_has_no_ground | hit=none
+TEST_PASS | mountain_heightmap_collision | hit_y=70.81 expected=69.81
+TEST_PASS | mountain_viewpoint_ground | hit_y=73.00
+TEST_PASS | tree_multimeshes | count=3
+--- TRAFFIC ---
+TEST_PASS | traffic_cars_move | s 327.8 -> 329.9
+TEST_PASS | traffic_light_cycles | state 0 -> 1
+TEST_PASS | pedestrians_walk | 
+TEST_PASS | traffic_counts | cars=14 peds=12
+--- AUDIO ---
+TEST_PASS | audio_streams_loaded | loaded=16 missing=0
+TEST_PASS | audio_buses | music/engine/sfx
+--- GAMEPLAY / DRIVING ---
+TEST_PASS | enter_gameplay | state=4
+TEST_PASS | hud_visible | 
+TEST_PASS | drive_music | music_drive
+TEST_PASS | car_rests_on_road | y=-0.168 speed=-0.0
+TEST_PASS | acceleration | speed_after_6s=159.8 km/h
+TEST_PASS | car_moves_east | x -200.0 -> -1.3
+TEST_PASS | car_stays_on_ground | y=-0.12
+TEST_PASS | steering_changes_heading | speed=46.7 yaw_delta=0.649 rad (positive=left)
+TEST_PASS | steering_left_turns_left | yaw_delta=0.649
+TEST_PASS | braking_stops_car | 148.8 km/h -> forward_speed=-14.19 m/s
+TEST_PASS | reverse_works | forward_speed=-14.32 m/s
+TEST_PASS | gear_indicator_reverse | gear=R
+TEST_PASS | car_coasts_down_after_reverse | -14.32 -> 0.50 m/s
+TEST_PASS | handbrake_applies_brake | brake=9775.0
+TEST_PASS | headlights_toggle | 
+TEST_PASS | indicators_toggle | 
+TEST_PASS | wheel_rotation_animates | 
+TEST_PASS | fuel_consumption | 0.9609 -> 0.9568
+TEST_PASS | car_mesh_winding | bad_tris=0
+TEST_PASS | damage_model | damage=0.319
+--- CAMERA ---
+TEST_PASS | camera_modes | modes=[1, 2, 3, 0]
+TEST_PASS | camera_follows_car | dist=6.4
+TEST_PASS | camera_mode_name | Chase
+--- WALKING MODE ---
+TEST_PASS | exit_car_enters_walk_mode | 
+TEST_PASS | walker_active_camera_follows | 
+TEST_PASS | walker_stands_on_ground | y=-0.02
+TEST_PASS | walker_near_car | dist=2.30
+TEST_PASS | enter_car_back_to_driving | 
+--- MISSIONS ---
+TEST_PASS | checkpoint_mission_started | 
+TEST_PASS | checkpoint_mission_completed | completed=["checkpoint"]
+TEST_PASS | checkpoint_recorded_in_save_data | 
+TEST_PASS | checkpoint_reward_paid | money 2500 -> 3400
+TEST_PASS | result_panel_shown | 
+TEST_PASS | parking_mission_stop_in_zone | completed=["parking"] failed=[]
+TEST_PASS | parking_reward_paid | money 3400 -> 4000
+TEST_PASS | highway_speed_hold_mission | speed=90.0 km/h waited=4.5s
+TEST_PASS | highway_reward_paid | money 4000 -> 4800
+TEST_PASS | mission_timeout_fails | failed=["skill"]
+TEST_PASS | fail_panel_shown | 
+TEST_PASS | mission_count | count=8
+--- BACK BUTTON NAVIGATION ---
+TEST_PASS | main_menu_state | stack=["main"]
+TEST_PASS | hud_hidden_in_menu | 
+TEST_PASS | garage_opened | 
+TEST_PASS | back_garage_to_main | stack=["main"]
+TEST_PASS | back_profile_to_settings_only_one_step | stack=["main", "settings"]
+TEST_PASS | back_settings_to_main | stack=["main"]
+TEST_PASS | root_back_first_press_does_not_exit | 
+TEST_PASS | root_back_shows_prompt | Press back again to exit
+TEST_PASS | root_back_after_2s_does_not_exit | 
+TEST_PASS | root_back_twice_within_2s_exits | false,true
+TEST_PASS | back_in_gameplay_opens_pause | 
+TEST_PASS | back_in_pause_resumes | 
+TEST_PASS | pause_to_garage | 
+TEST_PASS | back_from_pause_garage_returns_to_pause | state=4 pause=true
+TEST_PASS | back_closes_exit_dialog | 
+TEST_PASS | unpaused | 
+--- GARAGE / PROGRESSION / SAVE ---
+TEST_PASS | buy_car | money 254800 -> 245300
+TEST_PASS | car_price_deducted | 
+TEST_PASS | buy_upgrade | 
+TEST_PASS | upgrade_improves_spec | 7400 -> 8066
+TEST_PASS | select_car | 
+TEST_PASS | save_game_returns_true | 
+TEST_PASS | save_file_exists | user://nextgen_carlife_save.json
+TEST_PASS | save_backup_exists | user://nextgen_carlife_save.bak.json
+TEST_PASS | load_save_after_restart | 
+TEST_PASS | money_persisted | 243414 vs 243414
+TEST_PASS | garage_persisted | 
+TEST_PASS | upgrades_persisted | 
+TEST_PASS | missions_persisted | 
+TEST_PASS | best_time_persisted | 1.6
+TEST_PASS | stats_persisted | distance=710m
+TEST_PASS | buy_expensive_car_guard | money=243414
+TEST_PASS | garage_list_populated | cards=10
+TEST_PASS | showcase_preview_swaps_car | supercar
+--- UI WIRING ---
+TEST_PASS | all_screens_built | ["main", "garage", "missions", "profile", "settings", "map"]
+TEST_PASS | all_menu_buttons_connected | buttons=36 unconnected=0
+TEST_PASS | hud_touch_controls_built | count=11
+TEST_PASS | hud_controls_on_screen | offscreen=0 vp=[P: (0.0, 0.0), S: (1280.0, 1280.0)]
+TEST_PASS | missions_screen_start_flow | mission=delivery
+TEST_PASS | settings_quality_applies | quality=low shadow=false
+TEST_PASS | settings_quality_high | 
+SMOKE_RESULT passed=99 failed=0
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+SMOKE_EXIT=0
