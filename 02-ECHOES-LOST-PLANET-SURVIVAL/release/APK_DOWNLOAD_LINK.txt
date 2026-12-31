@@ -1,0 +1,24 @@
+ECHOES: LOST PLANET SURVIVAL – Android APK (v1.0.0)
+=====================================================
+
+GoFile download page : https://gofile.io/d/yWKy0pea
+File name            : NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+File size            : 259,117 bytes (254 KB)
+Uploaded (UTC)       : 2026-12-30
+SHA-256              : d2592e69b8e0436faec0862a322c9e08614008b4b3a89ece07ef095bc888f9d9
+MD5 (GoFile)         : 7301133635638a7d843f8eecbb570358
+Package              : com.nextgengames.echoes
+Version              : 1.0.0 (versionCode 1)
+Min Android          : 7.0 (API 24)
+Target SDK           : 34 (Android 14)
+Signature            : APK Signature Scheme v2 + v3 verified
+
+Local copies         : release/NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+                       Builds/NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+
+Install: copy the APK to the Android device, allow "Install unknown apps" for the
+file manager or browser, then open the APK and install it.
+
+Note: The APK was built and statically verified (signature, manifest, contents,
+web bundle) but could NOT be installed on a physical device or emulator in the
+build environment. See Documentation/TESTING_REPORT.md.
