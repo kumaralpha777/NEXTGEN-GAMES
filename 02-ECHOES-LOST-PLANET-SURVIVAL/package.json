@@ -1,0 +1,17 @@
+{
+  "name": "echoes-lost-planet-survival",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ECHOES: LOST PLANET SURVIVAL - NEXTGEN GAMES Project 02",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_web.mjs",
+    "test": "node --test Tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

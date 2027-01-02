@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#040a14">
+  <title>ECHOES: LOST PLANET SURVIVAL</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071627' stroke='%2362e8ff' stroke-width='3'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2362e8ff'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panels.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gameCanvas"></canvas>
+  <div id="vignette"></div>
+  <div id="damageFlash"></div>
+  <div id="lowO2"></div>
+  <div id="scanFx"></div>
+
+  <!-- ===================== GAMEPLAY HUD ===================== -->
+  <div id="hud" class="hidden">
+    <div id="statusCard" class="glass">
+      <div class="region-row">
+        <span class="dot"></span><span id="regionName">Crash Landing Zone</span>
+      </div>
+      <div class="env-row"><span id="envTime">08:10</span><span id="envWeather">Clear</span><span id="envDay">Day 01</span></div>
+      <div class="vitals">
+        <div class="vital" data-v="health"><span class="vlabel">HEALTH</span><div class="bar"><div class="fill" id="healthFill"></div></div><span class="vval" id="healthVal">100</span></div>
+        <div class="vital" data-v="oxygen"><span class="vlabel">OXYGEN</span><div class="bar"><div class="fill" id="oxygenFill"></div></div><span class="vval" id="oxygenVal">100</span></div>
+        <div class="vital" data-v="energy"><span class="vlabel">ENERGY</span><div class="bar"><div class="fill" id="energyFill"></div></div><span class="vval" id="energyVal">100</span></div>
+        <div class="vital" data-v="food"><span class="vlabel">FOOD</span><div class="bar"><div class="fill" id="foodFill"></div></div><span class="vval" id="foodVal">100</span></div>
+        <div class="vital" data-v="water"><span class="vlabel">WATER</span><div class="bar"><div class="fill" id="waterFill"></div></div><span class="vval" id="waterVal">100</span></div>
+        <div class="vital" data-v="temp"><span class="vlabel">SUIT TEMP</span><div class="bar"><div class="fill" id="tempFill"></div></div><span class="vval" id="tempVal">50</span></div>
+      </div>
+    </div>
+
+    <div id="missionCard" class="glass">
+      <div class="mission-kicker">ACTIVE MISSION <span id="missionIndex">01 / 10</span></div>
+      <div id="missionTitle">Survive the Crash</div>
+      <div id="missionObjective">Collect emergency supply crates</div>
+      <div class="mission-progress"><div class="bar"><div class="fill" id="missionFill"></div></div><span id="missionCount">0/3</span></div>
+      <div id="missionDist">--</div>
+    </div>
+
+    <div id="minimapWrap">
+      <div id="minimapFrame" class="glass"><canvas id="minimap" width="220" height="220"></canvas><div class="mm-n">N</div></div>
+      <div id="droneChip" class="glass">
+        <div class="drone-top"><span>DRONE</span><span id="droneText">100%</span></div>
+        <div class="bar"><div class="fill" id="droneFill"></div></div>
+        <div class="drone-ctl">
+          <button class="mini-btn" data-action="droneLight" id="btnDroneLight">LIGHT</button>
+          <button class="mini-btn" data-action="drone" id="btnDrone">SCAN</button>
+        </div>
+      </div>
+      <div id="menuRow">
+        <button class="hud-menu" data-action="inventory"><span>INV</span></button>
+        <button class="hud-menu" data-action="crafting"><span>CRAFT</span></button>
+        <button class="hud-menu" data-action="map"><span>MAP</span></button>
+        <button class="hud-menu" data-action="journal"><span>LOG</span></button>
+        <button class="hud-menu" data-action="research"><span>DATA</span></button>
+        <button class="hud-menu" data-action="build"><span>BUILD</span></button>
+        <button class="hud-menu" data-action="pause"><span>II</span></button>
+      </div>
+    </div>
+
+    <div id="waypointTag" class="hidden"><span class="wp-diamond"></span><span id="waypointText"></span></div>
+    <div id="contextHint" class="glass hidden"><span id="contextText"></span></div>
+    <div id="buildBar" class="glass hidden">
+      <div id="buildInfo">Habitat Module — Placement OK</div>
+      <div class="build-btns">
+        <button class="btn small ghost" data-action="buildRotate">ROTATE</button>
+        <button class="btn small primary" data-action="buildPlace" id="buildPlaceBtn">PLACE</button>
+        <button class="btn small danger" data-action="buildCancel">CANCEL</button>
+      </div>
+    </div>
+
+    <div id="joyBase"><div id="joyKnob"></div></div>
+    <div id="moveToggles">
+      <button class="round-btn" data-action="crouch" id="btnCrouch"><span class="rb-ico">▁</span><span>CROUCH</span></button>
+      <button class="round-btn" data-action="sprint" id="btnSprint"><span class="rb-ico">»</span><span>SPRINT</span></button>
+    </div>
+
+    <div id="actionPad">
+      <button class="act-btn small" data-action="jump" id="btnJump"><span class="rb-ico">↑</span><span>JUMP</span></button>
+      <button class="act-btn small" data-action="scan" id="btnScan"><span class="rb-ico">◎</span><span>SCAN</span></button>
+      <button class="act-btn small" data-action="drone" id="btnDroneBig"><span class="rb-ico">✦</span><span>DRONE</span></button>
+      <button class="act-btn primary" data-action="interact" id="btnInteract"><span class="act-label" id="interactLabel">INTERACT</span></button>
+    </div>
+
+    <div id="scanCard" class="glass hidden">
+      <div class="scan-head"><span id="scanNew">NEW DISCOVERY</span><span class="scan-cat" id="scanCat">BIOLOGY</span></div>
+      <div id="scanName">Dewback Grazer</div>
+      <div id="scanText">Passive herbivore.</div>
+    </div>
+    <div id="saveFlash" class="hidden">PROGRESS SAVED</div>
+  </div>
+
+  <!-- ===================== SPLASH ===================== -->
+  <div id="screen-splash" class="screen">
+    <div class="splash-inner">
+      <div class="studio">NEXTGEN GAMES <span>// PROJECT 02</span></div>
+      <div class="logo-mark">E</div>
+      <h1 class="splash-title">ECHOES</h1>
+      <div class="splash-sub">LOST PLANET SURVIVAL</div>
+      <div class="splash-bar"><div id="splashFill"></div></div>
+      <div class="splash-status" id="splashStatus">Initializing suit systems...</div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN MENU ===================== -->
+  <div id="screen-menu" class="screen hidden">
+    <div class="menu-shade"></div>
+    <div class="menu-left">
+      <div class="studio">NEXTGEN GAMES <span>// PROJECT 02</span></div>
+      <h1 class="game-title">ECHOES<span class="title-dot">:</span></h1>
+      <div class="game-sub">LOST PLANET SURVIVAL</div>
+      <p class="menu-tag">A signal without a source. A world without a map.<br>One astronaut. One chance to call home.</p>
+      <div class="menu-buttons">
+        <button class="btn primary big" data-action="newGame">NEW EXPEDITION</button>
+        <button class="btn ghost big" data-action="continueGame" id="btnContinue">CONTINUE</button>
+        <button class="btn ghost" data-action="menuSettings">SETTINGS</button>
+        <button class="btn ghost" data-action="menuExit">EXIT</button>
+      </div>
+      <div class="menu-meta" id="menuMeta">v1.0.0 • NEXTGEN GAMES • Offline Play Ready</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-badge glass"><span class="badge-k">MISSION</span><span class="badge-v">ECHO-7</span><span class="badge-s">Explore • Survive • Build • Signal Home</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== CHARACTER SELECT ===================== -->
+  <div id="screen-charselect" class="screen hidden">
+    <div class="char-shade"></div>
+    <div class="char-wrap">
+      <div class="screen-head">
+        <div><div class="kicker">NEW EXPEDITION</div><h2>SELECT YOUR ASTRONAUT</h2></div>
+        <button class="btn ghost small" data-action="charBack">BACK</button>
+      </div>
+      <div id="charCards" class="char-cards"></div>
+      <div class="char-bottom">
+        <div class="difficulty-row">
+          <span class="kicker">DIFFICULTY</span>
+          <div id="diffBtns" class="seg"></div>
+        </div>
+        <div class="char-note">A new expedition replaces the previous local save at launch.</div>
+        <button class="btn primary big" data-action="beginExpedition">BEGIN EXPEDITION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CINEMATIC INTRO ===================== -->
+  <div id="screen-cine" class="hidden">
+    <canvas id="cineCanvas"></canvas>
+    <div class="cine-controls">
+      <button class="btn ghost small" data-action="cineSkip">SKIP INTRO</button>
+      <button class="btn primary small" data-action="cineNext">NEXT ›</button>
+    </div>
+  </div>
+
+  <!-- ===================== OVERLAYS ===================== -->
+  <div id="pauseMenu" class="overlay hidden">
+    <div class="overlay-shade"></div>
+    <div class="modal-card glass pause-card">
+      <div class="kicker">SUIT PAUSED</div>
+      <h2>PAUSED</h2>
+      <div id="pauseSummary" class="pause-summary"></div>
+      <div class="pause-btns">
+        <button class="btn primary big" data-action="resume">RESUME</button>
+        <button class="btn ghost" data-action="saveGame">SAVE GAME</button>
+        <button class="btn ghost" data-action="openSettings">SETTINGS</button>
+        <button class="btn ghost" data-action="leaveToMenu">SAVE &amp; MAIN MENU</button>
+      </div>
+      <div class="pause-note">Back: resume gameplay</div>
+    </div>
+  </div>
+
+  <div id="exitConfirm" class="overlay hidden">
+    <div class="overlay-shade"></div>
+    <div class="modal-card glass confirm-card">
+      <div class="kicker" id="exitKicker">CONFIRM</div>
+      <h3 id="exitTitle">Exit ECHOES?</h3>
+      <p id="exitText">Your local progress is saved automatically.</p>
+      <div class="confirm-btns">
+        <button class="btn ghost" data-action="cancelConfirm">CANCEL</button>
+        <button class="btn danger" data-action="doConfirm" id="confirmOk">EXIT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="deathOverlay" class="overlay hidden">
+    <div class="overlay-shade danger-shade"></div>
+    <div class="modal-card glass confirm-card">
+      <div class="kicker danger-text">SUIT FAILURE</div>
+      <h2>SIGNAL LOST</h2>
+      <p>The planet does not forgive mistakes. Your suit emergency beacon can reboot you at the nearest habitat, or at the crash camp if no habitat exists.</p>
+      <div class="confirm-btns">
+        <button class="btn ghost" data-action="deathMenu">MAIN MENU</button>
+        <button class="btn primary" data-action="respawn">RESPAWN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="finaleOverlay" class="overlay hidden">
+    <div class="overlay-shade"></div>
+    <div class="modal-card glass finale-card">
+      <div class="kicker">MISSION 10 COMPLETE</div>
+      <h2>UNCOVER THE LOST EXPEDITION</h2>
+      <p id="finaleText"></p>
+      <div id="finaleStats" class="finale-stats"></div>
+      <div class="confirm-btns">
+        <button class="btn ghost" data-action="finaleMenu">MAIN MENU</button>
+        <button class="btn primary" data-action="finaleContinue">CONTINUE EXPLORING</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel" class="overlay hidden">
+    <div class="overlay-shade"></div>
+    <div class="panel-card glass">
+      <div class="panel-head">
+        <div><div class="kicker" id="panelKicker">SUIT INTERFACE</div><h2 id="panelTitle">INVENTORY</h2></div>
+        <button class="btn ghost small" data-action="panelClose" id="panelClose">CLOSE ✕</button>
+      </div>
+      <div id="panelBody"></div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="rotateNotice"><div class="rot-icon">⟳</div><div>ROTATE YOUR DEVICE</div><span>ECHOES is built for landscape play.</span></div>
+  <div id="fatalError" class="hidden"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

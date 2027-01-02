@@ -1,0 +1,24 @@
+
+> echoes-lost-planet-survival@1.0.0 test
+> node --test Tests/*.test.mjs
+
+✔ new state starts at crash with basic survival and first mission (2.496046ms)
+✔ inventory add, remove and use consumables (0.774934ms)
+✔ survival drains, refills at oxygen and can kill the player (0.954284ms)
+✔ sprinting costs energy and energy regenerates at rest (0.37818ms)
+✔ respawn puts the player at the habitat if one exists (0.475242ms)
+✔ crafting validates materials, takes time and grants the result (1.149592ms)
+✔ unique equipment cannot be crafted twice (0.485288ms)
+✔ building placement checks materials, overlap and deducts cost (0.960614ms)
+✔ scanning saves research and is idempotent (0.615629ms)
+✔ all ten missions can be completed in order with rewards (0.974787ms)
+✔ save round trip preserves progress and rejects corrupt data (4.339593ms)
+✔ data integrity: every yield, recipe, building, mission, research and creature is valid (1.193314ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.812656

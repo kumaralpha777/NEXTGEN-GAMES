@@ -1,0 +1,67 @@
+== apksigner verify ==
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=NEXTGEN GAMES, OU=Project 02, O=NEXTGEN GAMES, L=Local, C=US
+Signer #1 certificate SHA-256 digest: 79584298b17d2c37b1afd85f82949b48d556661afda061fca93da0037208b8b5
+Signer #1 certificate SHA-1 digest: 76df9318f538f0ebc5bcd691e0ee5c4e1ec26da7
+Signer #1 certificate MD5 digest: c89d0dec5350b49de6f70101fab7d705
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 4b6a5a00b3ccfe9d25a2a8aa2f97f40d5164a9916a9f76f45c76a660599d4cfc
+Signer #1 public key SHA-1 digest: 12754e7ba10c2a57dcfaff7561bc8b45a32f1c9c
+Signer #1 public key MD5 digest: cb3e39ef165ac40d01466412e058f66c
+
+== aapt2 dump badging ==
+package: name='com.nextgengames.echoes' versionCode='1' versionName='1.0.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'24'
+targetSdkVersion:'34'
+application-label:'ECHOES: Lost Planet Survival'
+launchable-activity: name='com.nextgengames.echoes.MainActivity'  label='' icon=''
+
+== unzip -l ==
+Archive:  release/NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     2880  1980-01-01 00:00   AndroidManifest.xml
+     1370  1980-01-01 00:00   res/mipmap-mdpi-v4/ic_launcher.png
+     2327  1980-01-01 00:00   res/mipmap-hdpi-v4/ic_launcher.png
+     2892  1980-01-01 00:00   res/mipmap-xhdpi-v4/ic_launcher.png
+     8846  1980-01-01 00:00   res/mipmap-xxhdpi-v4/ic_launcher.png
+    15714  1980-01-01 00:00   res/mipmap-xxxhdpi-v4/ic_launcher.png
+     1884  1980-01-01 00:00   resources.arsc
+   745011  1980-01-01 00:00   assets/www/game.js
+    12135  1980-01-01 00:00   assets/www/index.html
+    15651  1980-01-01 00:00   assets/www/panels.css
+    28271  1980-01-01 00:00   assets/www/style.css
+     7512  2026-12-30 20:49   classes.dex
+     1316  2026-12-30 20:49   META-INF/ECHOES.SF
+     1350  2026-12-30 20:49   META-INF/ECHOES.RSA
+     1189  2026-12-30 20:49   META-INF/MANIFEST.MF
+---------                     -------
+   848348                     15 files
+
+== classes.dex strings (exit bridge) ==
+EchoesNative
+(Lcom/nextgengames/echoes/MainActivity$1;
+*Lcom/nextgengames/echoes/MainActivity$2$1;
+(Lcom/nextgengames/echoes/MainActivity$2;
+&Lcom/nextgengames/echoes/MainActivity;
+MainActivity.java
+
+== sha256 ==
+d2592e69b8e0436faec0862a322c9e08614008b4b3a89ece07ef095bc888f9d9  release/NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+d2592e69b8e0436faec0862a322c9e08614008b4b3a89ece07ef095bc888f9d9  Builds/NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+
+== gofile response (final upload) ==
+status ok
+downloadPage https://gofile.io/d/yWKy0pea
+name NEXTGEN_ECHOES_LOST_PLANET_SURVIVAL.apk
+size 259117
+md5 7301133635638a7d843f8eecbb570358
+code mVQDnHNa

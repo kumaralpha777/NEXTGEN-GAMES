@@ -1,0 +1,75 @@
+PASS splash -> main menu
+PASS Continue disabled without save
+PASS settings opens from menu
+PASS sensitivity slider updates setting
+PASS Back closes settings and returns to menu
+PASS still on menu after closing settings
+PASS character select opens
+PASS cinematic intro starts
+GAME START {"mode":"game","screen":"game","overlays":[],"mission":0,"vitals":{"health":100,"oxygen":99.9784,"energy":100,"food":99.99324999999999,"water":99.98965000000001,"temp":50.048},"pos":[0,1.1,9],"inv":{"scanner":1},"buildings":0,"research":0,"dead":false,"paused":false}
+PASS cinematic skip starts game with mission 1
+PASS selected character applied
+PASS selected difficulty applied
+PASS W moves player (0,1.1,9 -> 0,0.2,13.8)
+PASS jump lifts the player (height +1.17 m)
+PASS player lands after jump
+PASS Back handled in gameplay
+PASS Back during gameplay opens Pause Menu (visible)
+PASS Back handled in pause
+PASS Back in Pause Menu resumes gameplay
+PASS HUD Inventory button opens inventory
+PASS Crafting opens above inventory
+PASS Back in Crafting returns to inventory only
+PASS Back closes inventory and resumes gameplay
+PASS context button shows supply collect label: COLLECT EMERGENCY SUPPLY CRATE
+PASS interact collects supply crate
+PASS Mission 1 completes after 3 supplies -> mission 2 active
+PASS Mission 2 completes after 2 oxygen canisters -> mission 3 active
+PASS Mission 3 completes after 6 raw resources -> mission 4 active
+AFTER GATHER {"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":2,"medkit":1,"copper_ore":1,"iron_ore":6,"organic_material":3,"energy_cell":1}
+PRE SCAN {"ov":[],"cd":0,"pos":[19,13.3],"label":"COLLECT ENERGY CRYSTAL"}
+PASS scan button discovers energy crystal research
+DRONE START {"assist":true,"bat":84.7,"target":"iron_ore","mode":"assist","toast":"Drone launched: scanning Iron Ore Deposit."}
+PASS drone assisted scan adds research (1 -> 2)
+PASS Crafting panel opens
+PASS habitat panel recipe enabled with materials
+PASS crafting job starts and deducts materials
+PASS habitat panel finishes after crafting time
+PASS Build panel opens
+PASS building selection enters placement mode
+BUILD VALID { valid: true, err: '' }
+PASS habitat placed and Mission 4 completes -> mission 5 active
+CRAFT PANEL energy_cell {"mode":"game","screen":"game","overlays":["crafting"],"mission":4,"vitals":{"health":100,"oxygen":96.0310179999996,"energy":100,"food":98.7596931250004,"water":98.09819612499894,"temp":58.81996000000113},"pos":[12,3.6,5.8],"inv":{"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":2,"medkit":1,"iron_ore":8,"organic_material":2,"energy_cell":1,"electronic_component":3,"copper_ore":2,"energy_crystal":2},"buildings":1,"research":2,"dead":false,"paused":true}
+CRAFT PANEL repair_tool {"mode":"game","screen":"game","overlays":["crafting"],"mission":4,"vitals":{"health":100,"oxygen":95.10941799999956,"energy":100,"food":98.47169312500064,"water":97.65659612499849,"temp":60.867960000001446},"pos":[12,3.6,5.8],"inv":{"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":2,"medkit":1,"iron_ore":7,"organic_material":2,"energy_cell":2,"electronic_component":3,"copper_ore":1,"energy_crystal":1},"buildings":1,"research":2,"dead":false,"paused":true}
+PASS energy cell and repair tool crafted
+BEACON LABEL ACTIVATE SHIP BEACON
+PASS beacon activated with energy cell -> Mission 5 complete
+LAB LABEL RESTORE LAB TERMINAL
+LAB AFTER {"mode":"game","screen":"game","overlays":[],"mission":5,"vitals":{"health":100,"oxygen":93.76301799999949,"energy":100,"food":98.05094312500096,"water":97.01144612499789,"temp":62.496000000000066},"pos":[39,0.8,37.2],"inv":{"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":2,"medkit":1,"iron_ore":5,"organic_material":1,"energy_cell":1,"electronic_component":3,"copper_ore":1,"energy_crystal":2,"repair_tool":1,"rare_mineral":1},"buildings":1,"research":3,"dead":false,"paused":false}
+LAB LABEL CHECK LAB TERMINAL
+LAB AFTER {"mode":"game","screen":"game","overlays":[],"mission":6,"vitals":{"health":100,"oxygen":93.53981799999947,"energy":100,"food":97.98119312500098,"water":96.90449612499782,"temp":62.99200000000013},"pos":[44.5,0.8,36.2],"inv":{"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":2,"medkit":1,"iron_ore":5,"organic_material":1,"energy_cell":1,"electronic_component":5,"copper_ore":1,"energy_crystal":2,"repair_tool":1,"rare_mineral":3},"buildings":1,"research":3,"dead":false,"paused":false}
+PASS two lab terminals restored -> Mission 6 complete (mission=6)
+glimmer dist 4.5 cd 0
+PASS Glimmer Stalker scanned -> Mission 7 complete (mission=7)
+RUINS LABEL EXAMINE RESONANCE CONDUIT
+PASS resonance conduit examined -> Mission 8 complete (mission=8)
+OBELISK LABEL TOUCH SIGNAL OBELISK
+PASS signal obelisk decoded -> Mission 9 complete (mission=9)
+echo lab label RECOVER ECHO LOG
+after echo lab overlays textModal mission 9
+echo cavern label RECOVER ECHO LOG
+after echo cavern overlays textModal mission 9
+echo ruins label RECOVER ECHO LOG
+after echo ruins overlays textModal mission 10
+PASS all 3 echo logs recovered -> Mission 10 complete and finale shown (visible)
+PASS finale closes into free exploration
+PASS Map opens
+PASS Back closes map only
+PASS Continue enabled after reload (save persisted)
+PASS save/load preserves inventory, mission, buildings, research, position: {"mission":10,"inv":{"scanner":1,"water":4,"ration_pack":3,"glow_berries":2,"oxygen_canister":6,"medkit":4,"iron_ore":5,"organic_material":1,"energy_cell":1,"electronic_component":5,"copper_ore":1,"energy_crystal":2,"repair_tool":1,"rare_mineral":5,"suit_upgrade":1,"expedition_log":3},"buildings":1,"research":6,"player":[-10.5,-53]}
+PASS Continue returns to gameplay
+PASS Save & Main Menu shows confirmation (visible)
+PASS confirmation returns to main menu
+PASS first Back on main menu shows "Press back again to exit"
+PASS second Back within 2 seconds exits the app
+LOGS []

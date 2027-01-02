@@ -1,0 +1,21 @@
+# Dependencies (install with: npm ci)
+node_modules/
+
+# Android build output / intermediates
+AndroidApp/build/
+AndroidApp/.gradle/
+*.idsig
+*.ap_
+*.dex.tmp
+
+# Signing keys must never be committed
+*.keystore
+*.jks
+keystore.properties
+
+# IDE / OS noise
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

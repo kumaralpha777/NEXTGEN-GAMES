@@ -1,0 +1,22 @@
+# Godot generated caches
+.godot/
+*.translation
+# Build output and local secrets
+release/*.apk.tmp
+release/build/
+release/keys/
+export_presets.local.cfg
+*.tmp
+# Python
+__pycache__/
+*.pyc
+venv/
+# Local test logs
+Tests/output/
+
+# Build artifacts
+release/*.apk
+release/*.idsig
+
+# Godot uid files
+*.uid
